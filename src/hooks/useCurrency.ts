@@ -26,7 +26,7 @@ export const useCurrency = create<CurrencyStore>()(
         const symbols = { MNT: '₮', USD: '$', EUR: '€' };
         
         return {
-          value: currency === 'MNT' ? value.toLocaleString() : value.toFixed(2),
+          value: currency === 'MNT' ? value.toLocaleString('en-US') : value.toFixed(2),
           symbol: symbols[currency],
         };
       }

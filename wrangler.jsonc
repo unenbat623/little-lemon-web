@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "little-lemon",
+  "account_id": "443e287f504a7a5e3157e2e63a6e98c3",
+  "main": "vinext/server/fetch-handler",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "assets": { "directory": "dist/client", "not_found_handling": "none", "binding": "ASSETS" },
+  "d1_databases": [{ "binding": "DB", "database_name": "little-lemon", "database_id": "fe7820a5-767a-4667-bf67-2a962cdf2389" }],
+  // Orders, reservations and wrong admin passwords per IP address per minute.
+  "ratelimits": [{ "name": "WRITE_LIMIT", "namespace_id": "3001", "simple": { "limit": 10, "period": 60 } }],
+  "observability": { "enabled": true }
+}

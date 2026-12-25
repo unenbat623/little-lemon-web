@@ -1,0 +1,6 @@
+-- The three dishes that were hardcoded on the home page. Their dollar prices ($12.99, $7.99, $6.99)
+-- are converted at the site's own rate (1 MNT = 0.00029 USD) and rounded to 100 tugrik.
+INSERT INTO menu_items (id, nameMN, nameEN, description, price, image, category, createdAt, updatedAt) VALUES
+  ('greek-salad', 'Грек Салад', 'Greek Salad', 'Алдартай Грек салад. Шаржигнасан шанцай, чинжүү, чидун жимс, фета бяслагтай, сармис болон розмаринтай талхны үртсээр чимэглэсэн.', 44800, 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&q=80&w=800', 'APPETIZER', '2025-01-01T00:00:03.000Z', '2025-01-01T00:00:03.000Z'),
+  ('bruschetta', 'Брускетта', 'Bruschetta', 'Бидний Брускетта нь сармис, давс, оливийн тосоор амталсан шарсан талхаар хийгддэг. Төгс зууш юм.', 27600, 'https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?auto=format&fit=crop&q=80&w=800', 'APPETIZER', '2025-01-01T00:00:02.000Z', '2025-01-01T00:00:02.000Z'),
+  ('lemon-dessert', 'Нимбэгний Амттан', 'Lemon Dessert', 'Энэ бол эмээгийн жорноос шууд уламжлагдан ирсэн. Бүх орцийг нь сайтар сонгож авсан бөгөөд маш гайхалтай амттай.', 24100, 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&q=80&w=800', 'DESSERT', '2025-01-01T00:00:01.000Z', '2025-01-01T00:00:01.000Z');

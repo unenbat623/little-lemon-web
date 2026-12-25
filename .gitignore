@@ -36,11 +36,15 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# Prisma
-prisma/migrations/
 
 # IDE
 .idea/
 .vscode/
 node_modules/
 .next/
+
+# Cloudflare
+/dist/
+/.vinext/
+.wrangler
+.dev.vars*

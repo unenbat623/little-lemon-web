@@ -9,6 +9,7 @@ import * as z from 'zod';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
+import { RESERVATION_TIMES as ALL_TIMES, restaurantNow } from '@/lib/schedule';
 
 const formSchema = z.object({
   name: z.string().min(2, 'Овог нэр дор хаяж 2 үсэгтэй байна'),
@@ -18,14 +19,13 @@ const formSchema = z.object({
   guests: z.coerce.number().min(1, 'Дор хаяж 1 хүн байна').max(10, 'Хамгийн ихдээ 10 хүн байна'),
 });
 
-type ReservationData = z.infer<typeof formSchema>;
-
-const ALL_TIMES = ['17:00', '18:00', '19:00', '20:00', '21:00', '22:00'];
+type ReservationInput = z.input<typeof formSchema>;
+type ReservationData = z.output<typeof formSchema>;
 
 export default function ReservationsPage() {
   const [availableTimes, setAvailableTimes] = useState(ALL_TIMES);
 
-  const { register, handleSubmit, watch, formState: { errors }, reset } = useForm<ReservationData>({
+  const { register, handleSubmit, watch, formState: { errors }, reset } = useForm<ReservationInput, unknown, ReservationData>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       guests: 2,
@@ -106,7 +106,7 @@ export default function ReservationsPage() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div className="space-y-2 col-span-1 md:col-span-1">
                 <label htmlFor="date" className="text-sm font-semibold text-gray-700">Огноо</label>
-                <Input id="date" aria-label="Огноо" type="date" {...register('date')} error={errors.date?.message} min={new Date().toISOString().split('T')[0]} />
+                <Input id="date" aria-label="Огноо" type="date" {...register('date')} error={errors.date?.message} min={restaurantNow().date} />
               </div>
               
               <div className="space-y-2 col-span-1 md:col-span-1">

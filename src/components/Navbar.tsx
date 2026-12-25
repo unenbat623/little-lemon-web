@@ -8,9 +8,10 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 const navLinks = [
   { name: 'Нүүр', path: '/' },
-  { name: 'Захиалга', path: '/reservations' },
+  { name: 'Цэс', path: '/menu' },
+  { name: 'Ширээ захиалах', path: '/reservations' },
+  { name: 'Сагс', path: '/cart' },
   { name: 'Профайл', path: '/profile' },
-  { name: 'Удирдлага', path: '/admin' },
 ];
 
 export default function Navbar() {

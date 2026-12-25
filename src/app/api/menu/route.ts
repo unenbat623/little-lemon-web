@@ -1,14 +1,13 @@
 import { NextResponse } from 'next/server';
-import prisma from '@/lib/prisma';
+import { listMenu } from '@/lib/db';
+
+export const dynamic = 'force-dynamic';
 
 export async function GET() {
   try {
-    const items = await prisma.menuItem.findMany({
-      where: { isAvailable: true },
-      orderBy: { createdAt: 'desc' }
-    });
-    return NextResponse.json(items);
+    return NextResponse.json(await listMenu());
   } catch (error) {
+    console.error('Menu error:', error);
     return NextResponse.json({ error: 'Цэс татахад алдаа гарлаа' }, { status: 500 });
   }
 }

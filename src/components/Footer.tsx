@@ -34,7 +34,9 @@ export function Footer() {
         </div>
       </div>
       <div className="container mx-auto px-6 mt-8 pt-8 border-t border-gray-600 text-center text-sm opacity-60">
-        &copy; {new Date().getFullYear()} Little Lemon Mongolia. Бүх эрх хуулиар хамгаалагдсан.
+        &copy; {new Date().getFullYear()} Little Lemon Mongolia. Бүх эрх хуулиар хамгаалагдсан.{' '}
+        {/* A plain link: next/link would prefetch the page and pop up its password prompt. */}
+        <a href="/admin" className="hover:text-primary">Удирдлага</a>
       </div>
     </footer>
   );

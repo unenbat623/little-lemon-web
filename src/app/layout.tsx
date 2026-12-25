@@ -19,6 +19,7 @@ const markazi = Markazi_Text({
 
 export const metadata: Metadata = {
   title: 'Little Lemon Mongolia',
+  icons: { icon: '/favicon.svg' },
   description: 'Амттай, шинэхэн, Mediterranean стиль хоол. Гэр бүлийн ресторанд тань тавтай морил.',
 };
 
@@ -28,7 +29,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="mn">
       <body className={`${karla.variable} ${markazi.variable} font-sans flex flex-col min-h-screen bg-light`}>
         <Navbar />
         <main className="flex-grow">
