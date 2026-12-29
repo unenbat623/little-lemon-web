@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Karla, Markazi_Text } from 'next/font/google';
 import { Toaster } from 'sonner';
 import './globals.css';
@@ -18,10 +18,14 @@ const markazi = Markazi_Text({
 });
 
 export const metadata: Metadata = {
+  manifest: "/manifest.json",
+  icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }, { url: "/icon-192.png", sizes: "192x192", type: "image/png" }], apple: "/apple-touch-icon.png" },
+  appleWebApp: { capable: true, title: "Little Lemon" },
   title: 'Little Lemon Mongolia',
-  icons: { icon: '/favicon.svg' },
   description: 'Амттай, шинэхэн, Mediterranean стиль хоол. Гэр бүлийн ресторанд тань тавтай морил.',
 };
+
+export const viewport: Viewport = { themeColor: "#495E57" };
 
 export default function RootLayout({
   children,
@@ -37,6 +41,7 @@ export default function RootLayout({
         </main>
         <Footer />
         <Toaster position="top-center" richColors />
+        <script src="/pwa.js" defer />
       </body>
     </html>
   );

@@ -22,6 +22,7 @@ export default function Navbar() {
     <header className="bg-white shadow-sm sticky top-0 z-50">
       <nav className="container mx-auto px-6 py-4 flex justify-between items-center">
         <Link href="/" className="flex items-center space-x-2">
+          <img src="/icon.svg" alt="" className="h-10 w-10" />
           <span className="text-2xl font-serif font-bold text-secondary">
             Little <span className="text-primary">Lemon</span>
           </span>
